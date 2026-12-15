@@ -9,5 +9,10 @@
 #
 # See https://docs.rubocop.org/rubocop/configuration
 
+plugins:
+  - rubocop-rspec
+
 AllCops:
+  Exclude:
+    - 'spec/spec_helper.rb'
   NewCops: enable
