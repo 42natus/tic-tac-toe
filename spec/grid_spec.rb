@@ -71,4 +71,23 @@ RSpec.describe Grid do
       expect(marked).to include(3)
     end
   end
+
+  describe '#marked?' do
+    subject(:marked_game) { described_class.new }
+
+    before do
+      gameplay = [['o', 2, 'x'], ['o', 5, 'x'], [7, 8, 9]]
+      marked_cells = [1, 3, 4, 6]
+      marked_game.instance_variable_set(:@grid, gameplay)
+      marked_game.instance_variable_set(:@marked, marked_cells)
+    end
+
+    it 'confirms that a cell has been marked' do
+      expect(marked_game.marked?(3)).to be true
+    end
+
+    it 'confirms that a cell hasn\'t been marked' do
+      expect(marked_game.marked?(7)).to be false
+    end
+  end
 end
