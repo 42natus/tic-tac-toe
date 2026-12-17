@@ -11,14 +11,22 @@ class Grid
 
   def initialize
     @grid = Array.new(3) { Array.new(3) }
+    setup(@grid)
+    @marked = []
+  end
+
+  def setup(grid)
     label = 1
-    @grid.each_index do |row|
-      @grid[row].each_index do |col|
-        @grid[row][col] = label
+    grid.each_index do |row|
+      grid[row].each_index do |col|
+        grid[row][col] = label
         label += 1
       end
     end
+  end
 
+  def reset
+    setup(@grid)
     @marked = []
   end
 

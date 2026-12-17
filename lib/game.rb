@@ -7,35 +7,39 @@ require_relative 'game/strikable'
 
 # This class controls gameplay over one or more rounds.
 class Game
-  def initialize
-    @player_x = Player.new('X')
-    @player_o = Player.new('O')
+  def initialize(grid = Grid.new, player_x = Player.new('X'), player_o = Player.new('O'))
+    @grid = grid
+    @player_x = player_x
+    @player_o = player_o
+    @rounds = 0
+  end
 
+  def setup(player_x, player_o)
     puts '--- TIC TAC TOE ---'
 
     puts "\nWho's gonna be X? (X goes first)"
-    @player_x.name = gets.chomp
+    player_x.name = gets.chomp
 
     puts "\nWho's gonna be O?"
-    @player_o.name = gets.chomp
+    player_o.name = gets.chomp
 
     puts "\nHow many rounds d'you wanna play?"
     @rounds = gets.to_i
   end
 
-  def play_round
-    @grid.display
+  def play_round(player_x, player_o, grid)
+    grid.display
 
-    until @grid.gameover?
-      @player_x.play(@grid)
+    until grid.gameover?
+      player_x.play(grid)
 
-      @grid.display
+      grid.display
 
-      break if @grid.gameover?
+      break if grid.gameover?
 
-      @player_o.play(@grid)
+      player_o.play(grid)
 
-      @grid.display
+      grid.display
     end
   end
 
@@ -46,6 +50,8 @@ class Game
     else
       @grid.announce_winner(@player_x, @player_o)
     end
+
+    sleep 1
   end
 
   def game_results
@@ -59,15 +65,16 @@ class Game
   end
 
   def play
+    setup(@player_x, @player_o)
+
     return if @rounds.zero?
 
     @rounds.times do |round|
-      puts "\n#################"
-      puts "ROUND #{round + 1}"
+      puts "\n#################\nROUND #{round + 1}"
 
-      @grid = Grid.new
+      @grid.reset if round.positive?
 
-      play_round
+      play_round(@player_x, @player_o, @grid)
 
       round_results
     end
