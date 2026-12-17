@@ -44,4 +44,31 @@ RSpec.describe Grid do
       expect(marked).to be_empty
     end
   end
+
+  describe '#update' do
+    subject(:update_game) { described_class.new }
+
+    before do
+      gameplay = [['x', 2, 3], %w[o x o], [7, 8, 9]]
+      marked_cells = [1, 4, 5, 6]
+      update_game.instance_variable_set(:@grid, gameplay)
+      update_game.instance_variable_set(:@marked, marked_cells)
+    end
+
+    it 'marks cell on grid with player\'s mark' do
+      update_game.update(7, 'x')
+
+      grid = update_game.instance_variable_get(:@grid)
+      post_update_grid = [['x', 2, 3], %w[o x o], ['x', 8, 9]]
+
+      expect(grid).to eq post_update_grid
+    end
+
+    it 'adds marked cell to list of marked cells' do
+      update_game.update(3, 'x')
+
+      marked = update_game.instance_variable_get(:@marked)
+      expect(marked).to include(3)
+    end
+  end
 end
