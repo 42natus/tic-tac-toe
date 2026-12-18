@@ -23,7 +23,7 @@ RSpec.describe Grid do
     let(:relabelled_grid) { [[1, 2, 3], [4, 5, 6], [7, 8, 9]] }
 
     it 'relabels all cells in the grid' do
-      gameplay_grid = [['x', 2, 3], %w[o x o], [7, 8, 'x']]
+      gameplay_grid = [['X', 2, 3], %w[O X O], [7, 8, 'X']]
       reset_grid.instance_variable_set(:@grid, gameplay_grid)
 
       reset_grid.reset
@@ -49,23 +49,23 @@ RSpec.describe Grid do
     subject(:update_game) { described_class.new }
 
     before do
-      gameplay = [['x', 2, 3], %w[o x o], [7, 8, 9]]
+      gameplay = [['X', 2, 3], %w[O X O], [7, 8, 9]]
       marked_cells = [1, 4, 5, 6]
       update_game.instance_variable_set(:@grid, gameplay)
       update_game.instance_variable_set(:@marked, marked_cells)
     end
 
     it 'marks cell on grid with player\'s mark' do
-      update_game.update(7, 'x')
+      update_game.update(7, 'X')
 
       grid = update_game.instance_variable_get(:@grid)
-      post_update_grid = [['x', 2, 3], %w[o x o], ['x', 8, 9]]
+      post_update_grid = [['X', 2, 3], %w[O X O], ['X', 8, 9]]
 
       expect(grid).to eq post_update_grid
     end
 
     it 'adds marked cell to list of marked cells' do
-      update_game.update(3, 'x')
+      update_game.update(3, 'X')
 
       marked = update_game.instance_variable_get(:@marked)
       expect(marked).to include(3)
@@ -76,7 +76,7 @@ RSpec.describe Grid do
     subject(:marked_game) { described_class.new }
 
     before do
-      gameplay = [['o', 2, 'x'], ['o', 5, 'x'], [7, 8, 9]]
+      gameplay = [['O', 2, 'X'], ['O', 5, 'X'], [7, 8, 9]]
       marked_cells = [1, 3, 4, 6]
       marked_game.instance_variable_set(:@grid, gameplay)
       marked_game.instance_variable_set(:@marked, marked_cells)
@@ -99,6 +99,50 @@ RSpec.describe Grid do
       actual = [2, 2]
       computed = coordinates_game.coordinates(cell_nine)
       expect(computed).to eq actual
+    end
+  end
+
+  describe '#draw?' do
+    subject(:draw_grid) { described_class.new }
+
+    context 'when all cells are marked but no winner' do
+      it 'returns true' do
+        gameplay_draw = [%w[X X O], %w[O O X], %w[X X O]]
+        marked_cells = [2, 5, 8, 9, 6, 3, 7, 4, 1]
+        draw_grid.instance_variable_set(:@grid, gameplay_draw)
+        draw_grid.instance_variable_set(:@marked, marked_cells)
+        expect(draw_grid.draw?).to be true
+      end
+    end
+
+    context 'when all cells are marked and a player\'s won' do
+      it 'returns false' do
+        gameplay_x_won = [%w[X X X], %w[O O X], %w[X O O]]
+        marked_cells = [1, 4, 2, 5, 7, 8, 6, 9, 3]
+        draw_grid.instance_variable_set(:@grid, gameplay_x_won)
+        draw_grid.instance_variable_set(:@marked, marked_cells)
+        expect(draw_grid.draw?).to be false
+      end
+    end
+
+    context 'when there are empty cells but a player\'s won' do
+      it 'returns false' do
+        gameplay_o_won = [['X', 'X', 3], %w[O O O], ['X', 8, 9]]
+        marked_cells = [1, 4, 2, 5, 7, 6]
+        draw_grid.instance_variable_set(:@grid, gameplay_o_won)
+        draw_grid.instance_variable_set(:@marked, marked_cells)
+        expect(draw_grid.draw?).to be false
+      end
+    end
+
+    context 'when there are empty cells and no winner' do
+      it 'returns false' do
+        gameplay_midgame = [['X', 2, 'X'], [4, 'X', 'O'], ['O', 8, 9]]
+        marked_cells = [1, 6, 5, 7, 3]
+        draw_grid.instance_variable_set(:@grid, gameplay_midgame)
+        draw_grid.instance_variable_set(:@marked, marked_cells)
+        expect(draw_grid.draw?).to be false
+      end
     end
   end
 end
