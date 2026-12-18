@@ -104,4 +104,17 @@ RSpec.describe Player do
       end
     end
   end
+
+  describe '#won' do
+    subject(:player_x) { described_class.new('X') }
+
+    it 'increments player\'s own points' do
+      expect { player_x.won }.to change(player_x, :points).by(1)
+    end
+
+    it 'returns player\'s win message' do
+      player_x.name = 'Test Player'
+      expect(player_x.won).to eq('Test Player won!')
+    end
+  end
 end
