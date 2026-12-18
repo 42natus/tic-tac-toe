@@ -9,18 +9,27 @@ class Player
     @points = 0
   end
 
-  def play(grid)
+  def user_input
     print "#{name} marks "
 
-    cell = gets.to_i
+    gets.to_i
+  end
 
-    while grid.marked?(cell) || !(1..9).include?(cell)
+  def verify_input(cell, grid)
+    cell unless grid.marked?(cell) || !(1..9).include?(cell)
+  end
+
+  def play(grid)
+    loop do
+      cell = verify_input(user_input, grid)
+
+      if cell
+        grid.update(cell, @mark)
+        break
+      end
+
       puts 'Invalid spot. Try again!'
-
-      cell = gets.to_i
     end
-
-    grid.update(cell, @mark)
   end
 
   def won
