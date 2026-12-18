@@ -34,4 +34,74 @@ RSpec.describe Player do
       end
     end
   end
+
+  describe '#play' do
+    subject(:player_o) { described_class.new('O') }
+
+    let(:grid) { instance_double(Grid) }
+
+    let(:cell) { 5 }
+
+    let(:mark) { player_o.instance_variable_get(:@mark) }
+
+    context 'when user input is valid' do
+      before do
+        allow(grid).to receive(:update).with(cell, mark)
+        # rubocop:disable RSpec/SubjectStub
+        allow(player_o).to receive(:print)
+        allow(player_o).to receive(:verify_input).and_return(cell)
+        allow(player_o).to receive(:puts)
+        # rubocop:enable RSpec/SubjectStub
+      end
+
+      it 'calls #update on grid' do
+        player_o.play(grid)
+        expect(grid).to have_received(:update).with(cell, mark)
+      end
+    end
+
+    context 'when user input is invalid once then valid' do
+      before do
+        allow(grid).to receive(:update).with(cell, mark)
+        # rubocop:disable RSpec/SubjectStub
+        allow(player_o).to receive(:print)
+        allow(player_o).to receive(:verify_input).and_return(nil, cell)
+        allow(player_o).to receive(:puts)
+        # rubocop:enable RSpec/SubjectStub
+      end
+
+      it 'completes the loop once and calls #verify_input twice' do
+        player_o.play(grid)
+        expect(player_o).to have_received(:verify_input).twice # rubocop:disable RSpec/SubjectStub
+      end
+
+      it 'calls #update on grid once' do
+        mark = player_o.instance_variable_get(:@mark)
+        player_o.play(grid)
+        expect(grid).to have_received(:update).with(cell, mark).once
+      end
+    end
+
+    context 'when user input is invalid twice then valid' do
+      before do
+        allow(grid).to receive(:update).with(cell, mark)
+        # rubocop:disable RSpec/SubjectStub
+        allow(player_o).to receive(:print)
+        allow(player_o).to receive(:verify_input).and_return(nil, nil, cell)
+        allow(player_o).to receive(:puts)
+        # rubocop:enable RSpec/SubjectStub
+      end
+
+      it 'completes the loop twice and calls #verify_input thrice' do
+        player_o.play(grid)
+        expect(player_o).to have_received(:verify_input).exactly(3).times # rubocop:disable RSpec/SubjectStub
+      end
+
+      it 'calls #update on grid once' do
+        mark = player_o.instance_variable_get(:@mark)
+        player_o.play(grid)
+        expect(grid).to have_received(:update).with(cell, mark).once
+      end
+    end
+  end
 end
