@@ -181,4 +181,24 @@ RSpec.describe Grid do
       end
     end
   end
+
+  describe '#gameover?' do
+    subject(:gameover_grid) { described_class.new }
+
+    context 'when game over' do
+      it 'returns true' do
+        game_end = [['X', 2, 3], [4, 'X', 'O'], [7, 'O', 'X']]
+        gameover_grid.instance_variable_set(:@grid, game_end)
+        expect(gameover_grid.gameover?).to be true
+      end
+    end
+
+    context 'when game not over' do
+      it 'returns false' do
+        mid_game = [['X', 2, 3], [4, 'X', 'O'], [7, 'O', 9]]
+        gameover_grid.instance_variable_set(:@grid, mid_game)
+        expect(gameover_grid.gameover?).to be false
+      end
+    end
+  end
 end
