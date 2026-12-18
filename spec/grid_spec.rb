@@ -145,4 +145,40 @@ RSpec.describe Grid do
       end
     end
   end
+
+  describe '#strikable?' do
+    subject(:strikable_grid) { described_class.new }
+
+    context 'when there\'s a horizontal strike' do
+      it 'returns true' do
+        gameplay_horizontal = [%w[X X X], %w[O O X], %w[X O O]]
+        strikable_grid.instance_variable_set(:@grid, gameplay_horizontal)
+        expect(strikable_grid.strikable?).to be true
+      end
+    end
+
+    context 'when there\'s a vertical strike' do
+      it 'returns true' do
+        gameplay_vertical = [['O', 'X', 3], %w[O X X], %w[O O X]]
+        strikable_grid.instance_variable_set(:@grid, gameplay_vertical)
+        expect(strikable_grid.strikable?).to be true
+      end
+    end
+
+    context 'when there\'s a diagonal strike' do
+      it 'returns true' do
+        gameplay_diagonal = [['X', 2, 3], [4, 'X', 'O'], [7, 'O', 'X']]
+        strikable_grid.instance_variable_set(:@grid, gameplay_diagonal)
+        expect(strikable_grid.strikable?).to be true
+      end
+    end
+
+    context 'when there\'s no strike' do
+      it 'returns false' do
+        gameplay_no_strike = [%w[X X O], %w[O O X], %w[X X O]]
+        strikable_grid.instance_variable_set(:@grid, gameplay_no_strike)
+        expect(strikable_grid.strikable?).to be false
+      end
+    end
+  end
 end
