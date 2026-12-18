@@ -201,4 +201,40 @@ RSpec.describe Grid do
       end
     end
   end
+
+  describe '#announce_winner' do
+    subject(:winner_grid) { described_class.new }
+
+    let(:player_x) { instance_double(Player) }
+
+    let(:player_o) { instance_double(Player) }
+
+    context 'when player_x wins' do
+      before do
+        allow(winner_grid).to receive(:puts) # rubocop:disable RSpec/SubjectStub
+        allow(player_x).to receive(:won)
+      end
+
+      it 'calls #won on player_x' do
+        game_x_wins = [['X', 2, 3], [4, 'X', 'O'], [7, 'O', 'X']]
+        winner_grid.instance_variable_set(:@grid, game_x_wins)
+        winner_grid.announce_winner(player_x, player_o)
+        expect(player_x).to have_received(:won)
+      end
+    end
+
+    context 'when player_o wins' do
+      before do
+        allow(winner_grid).to receive(:puts) # rubocop:disable RSpec/SubjectStub
+        allow(player_o).to receive(:won)
+      end
+
+      it 'calls #won on player_o' do
+        game_o_wins = [['O', 'X', 3], %w[O X X], %w[O O X]]
+        winner_grid.instance_variable_set(:@grid, game_o_wins)
+        winner_grid.announce_winner(player_x, player_o)
+        expect(player_o).to have_received(:won)
+      end
+    end
+  end
 end
