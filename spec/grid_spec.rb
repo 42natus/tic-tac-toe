@@ -90,4 +90,15 @@ RSpec.describe Grid do
       expect(marked_game.marked?(7)).to be false
     end
   end
+
+  describe '#coordinates' do
+    subject(:coordinates_game) { described_class.new }
+
+    it 'returns a cell\'s location (row, col) in the 3x3 grid' do
+      cell_nine = 9
+      actual = [2, 2]
+      computed = coordinates_game.coordinates(cell_nine)
+      expect(computed).to eq actual
+    end
+  end
 end
